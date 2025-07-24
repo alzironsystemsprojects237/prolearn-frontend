@@ -1,6 +1,6 @@
 //src/App.tsx
 import { createContext, useState, useEffect, useCallback } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Landing from './app/pages/Landing';
 import Login from './app/pages/Login';
 import Register from './app/pages/Register';
@@ -10,6 +10,7 @@ import Cart from './app/pages/Cart';
 import SectorPage from './app/pages/Sector';
 import NotFound from './app/pages/NotFound';
 import UserDashboard from './app/pages/UserDashboard';
+import Footer from './components/Footer';
 import './App.css';
 import { userApi, getToken, saveToken, clearToken } from './services/api';
 
@@ -133,19 +134,26 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const location = useLocation();
+  const hideFooter = ['/', '/login', '/register'].includes(location.pathname);
   return (
     <UserProvider>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/course/:courseId" element={<CourseDetail />} />
-        <Route path="/sector/:sectorId" element={<SectorPage />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/user-dashboard" element={<UserDashboard />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <div className="flex flex-col min-h-screen">
+        <div className="flex-1">
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/course/:courseId" element={<CourseDetail />} />
+            <Route path="/sector/:sectorId" element={<SectorPage />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/user-dashboard" element={<UserDashboard />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
+        {!hideFooter && <Footer />}
+      </div>
     </UserProvider>
   );
 }
